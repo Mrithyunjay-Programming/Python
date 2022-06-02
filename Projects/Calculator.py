@@ -1,5 +1,3 @@
-from ast import In
-from glob import glob
 from math import floor
 from tkinter import *   
 root = Tk()
