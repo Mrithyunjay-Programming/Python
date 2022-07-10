@@ -1,3 +1,1 @@
-course = 'Python for beginners'
-
-print(course.upper())
+print("YAY going to new home")
