@@ -1,19 +1,26 @@
-i = True
-while i:
-    inp = input(">")
-    command = inp.lower()
-    if command == "help":
-        print("""
-        start - to start the car
-        stop - to stop the car
-        quit - to quit
-        """)
-    elif command == "stop":
-        print("Car Stopped")
-    elif command == "start":
-        print("Car started... Ready to go!!")
-    elif command == "quit":
-        break
-    else:
-        print("Sorry i cant understand")
+import random
 
+
+def game():
+    global number
+    number = random.randint(0, 10)
+    a = 1
+    while a <= 5:
+
+        guess = int(input("Guess the number between 0 - 10? "))
+        if guess == number:
+            print("You guessed it right... HOORAY")
+            break
+        elif a == 5:
+            print("Your chance is over now...")
+            no = input("Want to know the number (Y/N)? ").lower()
+            if no == "y":
+                print("The number was ", number)
+            else:
+                print("OK")
+        else:
+            print("Wrong")
+        a += 1
+
+
+game()
