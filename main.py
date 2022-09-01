@@ -1,5 +1,7 @@
 import random
 
+Nice
+
 loop = 1
 player_score = 0
 computer_score = 0
