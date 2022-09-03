@@ -1,5 +1,3 @@
-from cgitb import text
-from struct import pack
 from tkinter import *
 #creating a window
 root = Tk()
