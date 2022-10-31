@@ -1,6 +1,5 @@
 import random
 
-
 def game():
     global number
     number = random.randint(0, 10)

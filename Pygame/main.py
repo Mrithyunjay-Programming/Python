@@ -38,7 +38,7 @@ def main():
             if event.type == pygame.QUIT:
                 run = False
 
-        yellow.x += 50
+        yellow.x += 2
         draw_window(red, yellow)
 
     pygame.quit()  
