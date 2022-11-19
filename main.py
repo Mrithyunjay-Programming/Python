@@ -1,4 +1,14 @@
-f = open("demo.txt", 'r')
-f2 = open("acb", "a")
-for data in f:
-    f2.write(data)
+import pygame
+pygame.init()
+
+win = pygame.display.set_mode((500, 500))
+pygame.display.set_caption("My Game")
+ 
+run = True
+while run:
+    pygame.time.delay(60)
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            run = False
+
+pygame.display.quit()

@@ -6,9 +6,9 @@ Spaceship_Height = 40
 
 WIN = pygame.display.set_mode((Width, Height))
 
-icon = pygame.image.load("Assets/Rocket.png")
-Yellow_Spaceship_Image = pygame.image.load("Assets/spaceship_yellow.png")
-Red_Spaceship_Image = pygame.image.load("Assets/spaceship_red.png")
+icon = pygame.image.load("Pygame/Assets/Rocket.png")
+Yellow_Spaceship_Image = pygame.image.load("Pygame/Assets/spaceship_yellow.png")
+Red_Spaceship_Image = pygame.image.load("Pygame/Assets/spaceship_red.png")
 
 Yellow_Spaceship = pygame.transform.rotate(pygame.transform.scale(Yellow_Spaceship_Image, (Spaceship_Width, Spaceship_Height)), 90)
 Red_Spaceship = pygame.transform.rotate(pygame.transform.scale(Red_Spaceship_Image, (Spaceship_Width, Spaceship_Height)), -90)
