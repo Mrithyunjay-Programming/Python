@@ -6,7 +6,10 @@ pygame.display.set_caption("My Game")
  
 x = 50
 y = 50
-    
+
+isJump = True
+JumpCount = 10
+
 run = True
 while run:
     pygame.time.delay(60)
@@ -18,10 +21,13 @@ while run:
         x += 5
     if key[pygame.K_LEFT] and x > 5:
         x -= 5
-    if key[pygame.K_UP] and y > 5:
-        y -= 5
-    if key[pygame.K_DOWN] and y < 500 - 50 - 5:
-        y += 5
+    if not(isJump):
+        if key[pygame.K_UP] and y > 5:
+            y -= 5
+        if key[pygame.K_DOWN] and y < 500 - 50 - 5:
+            y += 5
+        if key[pygame.K_SPACE]:
+            isJump = True
     
     win.fill((0, 0, 0))
 
