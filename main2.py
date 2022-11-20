@@ -1,3 +1,2 @@
-def car(**kid):
-    print("The youngest kid is " + kid["a"])
-car(b = "Harry", a = "None", c = "Bruh")
+f = lambda a : a * a
+print(f(8))
