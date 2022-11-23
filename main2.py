@@ -1,2 +1,2 @@
-f = lambda a : a * a
-print(f(8))
+a = (9, 6, 1, "hi")
+a.index()
