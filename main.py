@@ -1,13 +1,10 @@
-board = {
-    "topL" : " ", "topM" : " ", "topR" : " ",
-    "midL" : " ", "midM" : " ", "midR" : " ",
-    "lowL" : " ", "lowM" : " ", "lowR" : " ",
-}
+from tkinter import *
 
-def printBoard(board):
-    print(board["topL"] + "|" + board["topM"] + "|" + board["topR"])
-    print("-----")
-    print(board["midL"] + "|" + board["midM"] + "|" + board["midR"])
-    print("-----")
-    print(board["lowL"] + "|" + board["lowM"] + "|" + board["lowR"])
-printBoard(board)
+root = Tk()
+myLabel = Label(root, text="Hello World!")
+label = Label(root, text="Hey there!")
+
+myLabel.grid(row=1,column=0)
+label.grid(row=0,column=1)
+
+root.mainloop()
