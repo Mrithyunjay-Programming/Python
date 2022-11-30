@@ -1,1 +1,5 @@
-from PyQt5 import QTWidgets
+dictionary = {
+    "name" : "jay",
+    "age" : 2
+}
+print(dictionary[0])
