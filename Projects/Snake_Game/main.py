@@ -43,11 +43,13 @@ while run:
     my_screen.update()
     sleep(0.1)
 
+    # detect collission with food
     if snake.turtles[0].distance(apple) < 15:
         apple.go_to_random_place()
         snake.create_new_snake()
         update_score()
 
+    # detect coll
     if snake.turtles[0].xcor() > 270 or snake.turtles[0].xcor() < -270 or snake.turtles[0].ycor() > 280 or snake.turtles[0].ycor() < -270:
         run = False
 
