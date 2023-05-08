@@ -51,12 +51,15 @@ while run:
     if snake.turtles[0].xcor() > 270 or snake.turtles[0].xcor() < -270 or snake.turtles[0].ycor() > 280 or snake.turtles[0].ycor() < -270:
         run = False
 
+    for turtle in snake.turtles[1:]:
+        if snake.turtles[0].distance(turtle) < 10:
+            run = False
 
     snake.move()
-    my_screen.onkey(snake.up, 'w')
-    my_screen.onkey(snake.left, 'a')
-    my_screen.onkey(snake.down, 's')
-    my_screen.onkey(snake.right, 'd')
+    my_screen.onkey(snake.up, "Up")
+    my_screen.onkey(snake.left, "Left")
+    my_screen.onkey(snake.down, "Down")
+    my_screen.onkey(snake.right, 'Right')
 
     if snake.snake_got_hit():
         run = False
