@@ -21,12 +21,13 @@ class Snake:
         self.turtles[0].forward(20)
 
     def create_new_snake(self):
-        for x in range(2):
-            t = Turtle(shape="square")
-            t.color("white")
-            t.penup()
-            t.speed("fastest")
-            self.turtles.append(t)
+        t = Turtle(shape="square")
+        t.color("white")
+        t.penup()
+        t.speed("fastest")
+        t.goto(self.turtles[-1].pos())
+        self.turtles.append(t)
+
 
     def snake_got_hit(self):
         for x in range(1, len(self.turtles) + 1):

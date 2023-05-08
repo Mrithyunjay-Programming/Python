@@ -48,6 +48,10 @@ while run:
         snake.create_new_snake()
         update_score()
 
+    if snake.turtles[0].xcor() > 270 or snake.turtles[0].xcor() < -270 or snake.turtles[0].ycor() > 280 or snake.turtles[0].ycor() < -270:
+        run = False
+
+
     snake.move()
     my_screen.onkey(snake.up, 'w')
     my_screen.onkey(snake.left, 'a')
@@ -56,3 +60,7 @@ while run:
 
     if snake.snake_got_hit():
         run = False
+
+text.goto(0, 0)
+text.write("Game Over!", align="center", font=("arial", 30, 'normal'))
+my_screen.exitonclick()
