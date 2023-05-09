@@ -8,15 +8,15 @@ year = int(input("Enter the year: "))
 last_two_digits = str(year)[2:]
 a = int(last_two_digits)/4
 div = math.floor(a)
-if year >= 1600 and year <= 1699:
+if 1600 <= year <= 1699:
     no_of_year = 6
-elif year >= 1700 and year <= 1799:
+elif 1700 <= year <= 1799:
     no_of_year = 4
-elif year >= 1800 and year <= 1899:
+elif 1800 <= year <= 1899:
     no_of_year = 2
-elif year >= 1900 and year <= 1999:
+elif 1900 <= year <= 1999:
     no_of_year = 0
-elif year >= 2000 and year <= 2099:
+elif 2000 <= year <= 2099:
     no_of_year = 6
 else:
     print("WRONG YEAR")
