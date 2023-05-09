@@ -33,10 +33,13 @@ def gameOver(winner):
     text.color(winner)
     text.write(f"The Winner is {winner}", True, align=GAME_OVER_TEXT_ALIGN, font=("arial", 30, "normal"))
 
+
 def reset():
     ball.goto(0, 0)
     r_paddle.goto(364, 0)
     l_paddle.goto(-370, 0)
+    ball.x_increase *= -1
+
 
 r_paddle = Paddle((364, 0), "red")
 l_paddle = Paddle((-370, 0), "blue")
@@ -57,24 +60,32 @@ ball = Ball()
 
 create_center_line()
 
+delay = 0.1
+
 run = True
 while run:
-    sleep(0.05)
+    if delay < 0.03:
+        delay = 0.07
+    sleep(delay)
     my_screen.update()
     if ball.ycor() > 280 or ball.ycor() < -280:
         ball.bounce()
+        delay -= 0.003
 
     if ball.xcor() > 344 and ball.distance(r_paddle) < 65 or ball.xcor() < -350 and ball.distance(l_paddle) < 65:
         ball.x_increase *= -1
+        delay -= 0.001
 
     if ball.xcor() > 400:
         sleep(3)
         reset()
+        delay = 0.1
         l_score.update_score()
 
     elif ball.xcor() < -400:
         sleep(3)
         reset()
+        delay = 0.1
         r_score.update_score()
 
     ball.move()

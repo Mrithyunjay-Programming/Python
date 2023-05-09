@@ -1,3 +1,4 @@
+from random import randint
 from turtle import Turtle
 
 
@@ -7,8 +8,8 @@ class Ball(Turtle):
         self.shape("circle")
         self.color("white")
         self.penup()
-        self.x_increase = -10
-        self.y_increase = 10
+        self.x_increase = randint(-15, 15)
+        self.y_increase = randint(-15, 15)
 
     def move(self):
         new_x = self.xcor() + self.x_increase
