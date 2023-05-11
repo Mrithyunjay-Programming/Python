@@ -1,5 +1,6 @@
 from turtle import Screen, Turtle
 from car import Car
+from time import sleep
 
 my_screen = Screen()
 my_screen.setup(600, 600)
@@ -27,6 +28,9 @@ obstacles = Car()
 
 
 while True:
+    sleep(0.1)
     my_screen.update()
+
+    obstacles.move()
 
 

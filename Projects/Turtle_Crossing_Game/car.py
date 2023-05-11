@@ -1,8 +1,10 @@
 from turtle import Turtle, Screen
 import random
+from time import sleep
 
 screen = Screen()
 screen.colormode(255)
+
 
 def random_color():
     r = random.randint(0, 255)
@@ -14,10 +16,8 @@ def random_color():
 
 class Car:
     def __init__(self):
-        self.create_cars()
-        self.my_cars = []
-
-    def create_cars(self):
+        self.obstacle = []
+        self.cars = []
         y_pos = -200
         for x in range(0, 25):
             random_choice = random.choice((True, False, False))
@@ -28,10 +28,10 @@ class Car:
                 car.color(random_color())
                 car.penup()
                 car.goto(300, y_pos)
-                self.my_cars.append(car)
+                self.cars.append(car)
             y_pos += 20
 
     def move(self):
-        for car in self.my_cars:
-            random_position_increase = random.randint(30)
+        for car in self.cars:
+            random_position_increase = random.randint(0, 30)
             car.forward(random_position_increase)
