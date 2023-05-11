@@ -1,4 +1,5 @@
 from turtle import Screen, Turtle
+from car import Car
 
 my_screen = Screen()
 my_screen.setup(600, 600)
@@ -21,6 +22,9 @@ my_turtle.goto(0, -250)
 my_screen.listen()
 my_screen.onkey(up, 'w')
 my_screen.onkey(down, 's')
+
+obstacles = Car()
+
 
 while True:
     my_screen.update()
