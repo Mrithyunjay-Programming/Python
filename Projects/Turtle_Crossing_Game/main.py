@@ -11,19 +11,36 @@ my_screen.tracer(0)
 
 my_turtle = Player()
 
-
 my_screen.listen()
 my_screen.onkey(my_turtle.move, 'w')
 
-cars = []
+car = CarManager()
 
 choices = (True, False)
 
+level = 1
+divisible_no = 6
+
+refreshed_no = 0
 game_is_on = True
 while game_is_on:
     time.sleep(0.1)
     my_screen.update()
-    if random.choice(choices):
-        car = CarManager()
-        cars.append(car)
-        car.move()
+    if refreshed_no % divisible_no == 0:
+        car.create_car()
+
+    if my_turtle.ycor() > 280:
+        level += 1
+        my_turtle.goto(0, -250)
+        car.next_level(level)
+        divisible_no -= 1
+
+    for obstacle in car.cars:
+        if my_turtle.distance(obstacle) < 30 and my_turtle.xcor() <= obstacle.xcor() + 25:
+            game_is_on = False
+
+    car.move()
+
+    refreshed_no += 1
+
+my_screen.exitonclick()

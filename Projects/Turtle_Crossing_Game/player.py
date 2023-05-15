@@ -1,4 +1,5 @@
 from turtle import Turtle
+from car_manager import CarManager
 
 STARTING_POSITION = (0, -280)
 MOVE_DISTANCE = 10
@@ -15,3 +16,5 @@ class Player(Turtle):
 
     def move(self):
         self.forward(MOVE_DISTANCE)
+
+
