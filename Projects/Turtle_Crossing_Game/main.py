@@ -36,7 +36,7 @@ while game_is_on:
         divisible_no -= 1
 
     for obstacle in car.cars:
-        if my_turtle.distance(obstacle) < 30 and my_turtle.xcor() <= obstacle.xcor() + 25:
+        if my_turtle.distance(obstacle) < 28 and my_turtle.xcor() <= obstacle.xcor() + 25:
             game_is_on = False
 
     car.move()
