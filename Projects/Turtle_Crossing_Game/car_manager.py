@@ -9,7 +9,7 @@ class CarManager:
         super().__init__()
         self.cars = []
         self.STARTING_MOVE_DISTANCE = 5
-        self.MOVE_INCREMENT = 10
+        self.MOVE_INCREMENT = 7
 
     def create_car(self):
         random_color = random.choice(COLORS)
@@ -27,5 +27,5 @@ class CarManager:
         for car in self.cars:
             car.forward(self.STARTING_MOVE_DISTANCE)
 
-    def next_level(self, level):
+    def next_level(self):
         self.STARTING_MOVE_DISTANCE += self.MOVE_INCREMENT

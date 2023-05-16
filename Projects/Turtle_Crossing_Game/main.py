@@ -15,25 +15,26 @@ my_screen.listen()
 my_screen.onkey(my_turtle.move, 'w')
 
 car = CarManager()
+scoreboard = Scoreboard()
 
 choices = (True, False)
 
-level = 1
-divisible_no = 6
+divisible_no = 10
+delay = 0.1
 
 refreshed_no = 0
 game_is_on = True
 while game_is_on:
-    time.sleep(0.1)
+    time.sleep(delay)
     my_screen.update()
     if refreshed_no % divisible_no == 0:
         car.create_car()
 
     if my_turtle.ycor() > 280:
-        level += 1
         my_turtle.goto(0, -250)
-        car.next_level(level)
-        divisible_no -= 1
+        car.next_level()
+        scoreboard.next_level()
+        divisible_no -= 2
 
     for obstacle in car.cars:
         if my_turtle.distance(obstacle) < 28 and my_turtle.xcor() <= obstacle.xcor() + 25:
@@ -42,5 +43,8 @@ while game_is_on:
     car.move()
 
     refreshed_no += 1
+
+    if not game_is_on or divisible_no == 0:
+        scoreboard.game_over()
 
 my_screen.exitonclick()
