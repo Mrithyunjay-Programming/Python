@@ -2,7 +2,7 @@ from turtle import Turtle
 
 # Creates variables for the
 STARTING_POSITION = (0, -280)
-MOVE_DISTANCE = 10
+MOVE_DISTANCE = 13
 
 
 # Creates class Player
