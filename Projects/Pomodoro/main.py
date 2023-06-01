@@ -7,7 +7,7 @@ screen.geometry("700x600")
 screen.title("Pomodoro")
 
 TEXT_FONT = ("Courier New", 40)
-TIME_FONT = ("Helvetica", 25)
+TIME_FONT = ("Courier", 30, "bold")
 
 work_time_min = 25
 break_time_min = 5
@@ -70,8 +70,8 @@ def game():
     reset_btn = Button(text="Reset", width=10, borderwidth=2, bg="#a9f5ad", command=reset)
     reset_btn.place(x="390", y="400")
 
-    time_text = Label(font=TIME_FONT, bg="#df4118", fg="black")
-    time_text.place(x="310", y="300")
+    time_text = Label(font=TIME_FONT, bg="#df4118", fg="white")
+    time_text.place(x="290", y="300")
 
 
 game()
