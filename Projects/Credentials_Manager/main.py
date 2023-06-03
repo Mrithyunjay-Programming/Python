@@ -2,6 +2,7 @@ from tkinter import *
 from tkinter import messagebox
 from PIL import ImageTk, Image
 import random
+import json
 
 screen = Tk()
 screen.title("Manager")
@@ -25,15 +26,24 @@ SYMBOLS = ['!', '#', '$', '%', '&', '(', ')', '*', '+']
 
 def add_credentials():
     gen_password_btn.config(state=ACTIVE)
+
     website = website_input.get()
     username_email = email_username_input.get()
     password = password_input.get()
+
+    data = {
+        website: {
+            "username/email": username_email,
+            "password": password
+        }
+    }
+
     if website.replace(" ", "") == 0 or username_email.replace(" ", "") == "" or password.replace(" ", "") == "":
         messagebox.showerror("Error", "Please fill all the required information!")
 
     else:
-        with open("data.txt", 'a') as file:
-            file.write(f"{website} | {username_email} | {password}\n")
+        with open("data.json", 'w') as file:
+            json.dump(data, file, indent=3)
 
         website_input.delete(0, END)
         email_username_input.delete(0, END)
