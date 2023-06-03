@@ -23,8 +23,6 @@ LETTERS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n',
 NUMBERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
 SYMBOLS = ['!', '#', '$', '%', '&', '(', ')', '*', '+']
 
-open("data.json", 'w')
-
 
 def add_credentials():
     gen_password_btn.config(state=ACTIVE)
@@ -40,22 +38,25 @@ def add_credentials():
         }
     }
 
-    if website.replace(" ", "") == 0 or username_email.replace(" ", "") == "" or password.replace(" ", "") == "":
+    if len(website.replace(" ", "")) == "" or username_email.replace(" ", "") == "" or password.replace(" ", "") == "":
         messagebox.showerror("Error", "Please fill all the required information!")
 
     else:
+        try:
+            with open("data.json", 'r') as file:
+                try:
+                    new_data = json.load(file)
 
-        with open("data.json", 'r') as file:
-            try:
-                new_data = json.load(file)
+                except json.decoder.JSONDecodeError:
+                    new_data = data
 
-            except json.decoder.JSONDecodeError:
-                new_data = data
+                new_data.update(data)
 
-            new_data.update(data)
+            with open("data.json", 'w') as file:
+                json.dump(new_data, file, indent=3)
 
-        with open("data.json", 'w') as file:
-            json.dump(new_data, file, indent=3)
+        except FileNotFoundError:
+            open("data.json", 'w')
 
         website_input.delete(0, END)
         email_username_input.delete(0, END)
@@ -80,17 +81,22 @@ def gen_password():
 
 def search():
     website = website_input.get().title()
-    with open("data.json") as file:
-        try:
-            data = json.load(file)
-            info = data[website]
 
-        except KeyError or json.decoder.JSONDecodeError:
-            messagebox.showerror("Error", "No credentials found, Please add it or check your website name")
+    if website.replace(" ", "") == "":
+        messagebox.showerror("Error", "Please fill the website's name information!")
 
-        else:
-            messagebox.showinfo("Credentials",
-                                f"Username/Email: {info['username/email']}\nPassword: {info['password']}")
+    else:
+        with open("data.json") as file:
+            try:
+                data = json.load(file)
+                info = data[website]
+
+            except KeyError or json.decoder.JSONDecodeError:
+                messagebox.showerror("Error", "No credentials found, Please add it or check your website name")
+
+            else:
+                messagebox.showinfo("Credentials",
+                                    f"Username/Email: {info['username/email']}\nPassword: {info['password']}")
 
 
 resized_img = Image.open(LOCK_IMG_FILE_PATH).resize((270, 270))
