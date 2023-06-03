@@ -23,6 +23,7 @@ LETTERS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n',
 NUMBERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
 SYMBOLS = ['!', '#', '$', '%', '&', '(', ')', '*', '+']
 
+open("data.json", 'w')
 
 def add_credentials():
     gen_password_btn.config(state=ACTIVE)
@@ -32,7 +33,7 @@ def add_credentials():
     password = password_input.get()
 
     data = {
-        website: {
+        website.title(): {
             "username/email": username_email,
             "password": password
         }
@@ -42,6 +43,7 @@ def add_credentials():
         messagebox.showerror("Error", "Please fill all the required information!")
 
     else:
+
         with open("data.json", 'r') as file:
             try:
                 new_data = json.load(file)
@@ -69,9 +71,24 @@ def gen_password():
         if random.choice((True, False)):
             password += random.choice([letter, number, symbol])
 
+    password_input.delete(0, END)
     password_input.insert(0, password)
     screen.clipboard_clear()
     screen.clipboard_append(password)
+
+
+def search():
+    website = website_input.get().title()
+    with open("data.json") as file:
+        try:
+            data = json.load(file)
+            info = data[website]
+
+        except KeyError or json.decoder.JSONDecodeError:
+            messagebox.showerror("Error", "No credentials found, Please add it or check your website name")
+
+        else:
+            messagebox.showinfo("Credentials", f"Username/Email: {info['username/email']}\nPassword: {info['password']}")
 
 
 resized_img = Image.open(LOCK_IMG_FILE_PATH).resize((270, 270))
@@ -87,17 +104,19 @@ email_username_text.grid(column=0, row=2, padx=(9, 19), pady=15)
 password_text = Label(text="Password", font=TEXT_FONT, bg="white")
 password_text.grid(column=0, row=3)
 
-website_input = Entry(width=35, font=ENTRY_FONT)
-website_input.grid(column=1, row=1)
+website_input = Entry(width=19, font=ENTRY_FONT, borderwidth=2)
+website_input.grid(column=1, row=1, sticky='w')
 website_input.focus()
-email_username_input = Entry(width=35, font=ENTRY_FONT)
+email_username_input = Entry(width=35, font=ENTRY_FONT, borderwidth=2)
 email_username_input.grid(column=1, row=2)
-password_input = Entry(width=19, font=ENTRY_FONT)
+password_input = Entry(width=19, font=ENTRY_FONT, borderwidth=2)
 password_input.grid(column=1, row=3, sticky='w')
 
-gen_password_btn = Button(text="Generate Password", width=20, font=("Arial", 10), command=gen_password)
+gen_password_btn = Button(text="Generate Password", width=20, font=("Arial", 10), borderwidth=3, command=gen_password)
 gen_password_btn.grid(column=1, row=3, sticky='e')
 create_btn = Button(text="Create", width=20, font=("Arial", 13), borderwidth=3, command=add_credentials)
 create_btn.grid(column=1, row=4, pady=20, sticky='w')
+search_btn = Button(text="Search", width=20, font=("Arial", 10), borderwidth=3, command=search)
+search_btn.grid(column=1, row=1, sticky='e')
 
 screen.mainloop()
