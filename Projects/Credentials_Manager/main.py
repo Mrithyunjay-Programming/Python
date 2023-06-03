@@ -42,8 +42,17 @@ def add_credentials():
         messagebox.showerror("Error", "Please fill all the required information!")
 
     else:
+        with open("data.json", 'r') as file:
+            try:
+                new_data = json.load(file)
+
+            except json.decoder.JSONDecodeError:
+                new_data = data
+
+            new_data.update(data)
+
         with open("data.json", 'w') as file:
-            json.dump(data, file, indent=3)
+            json.dump(new_data, file, indent=3)
 
         website_input.delete(0, END)
         email_username_input.delete(0, END)
