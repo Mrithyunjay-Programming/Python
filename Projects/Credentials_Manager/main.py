@@ -44,22 +44,14 @@ def add_credentials():
     else:
         try:
             with open("data.json", 'r') as file:
-                try:
-                    new_data = json.load(file)
+                new_data = json.load(file)
+                new_data.update(data)
 
-                except json.decoder.JSONDecodeError:
-                    new_data = data
-
-        except FileNotFoundError:
-            open("data.json", 'w')
-
-        else:
-            new_data.update(data)
+        except (json.decoder.JSONDecodeError, FileNotFoundError):
+            new_data = data
 
         with open("data.json", 'w') as file:
             json.dump(new_data, file, indent=3)
-
-
 
         website_input.delete(0, END)
         email_username_input.delete(0, END)
@@ -89,17 +81,17 @@ def search():
         messagebox.showerror("Error", "Please fill the website's name information!")
 
     else:
-        with open("data.json") as file:
-            try:
+        try:
+            with open("data.json") as file:
                 data = json.load(file)
                 info = data[website]
 
-            except KeyError or json.decoder.JSONDecodeError:
-                messagebox.showerror("Error", "No credentials found, Please add it or check your website name")
+        except (KeyError, json.decoder.JSONDecodeError, FileNotFoundError):
+            messagebox.showerror("Error", "No credentials found, Please add it or check your website name")
 
-            else:
-                messagebox.showinfo("Credentials",
-                                    f"Username/Email: {info['username/email']}\nPassword: {info['password']}")
+        else:
+            messagebox.showinfo("Credentials",
+                                f"Username/Email: {info['username/email']}\nPassword: {info['password']}")
 
 
 resized_img = Image.open(LOCK_IMG_FILE_PATH).resize((270, 270))
