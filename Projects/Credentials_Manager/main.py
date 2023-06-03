@@ -25,6 +25,7 @@ SYMBOLS = ['!', '#', '$', '%', '&', '(', ')', '*', '+']
 
 open("data.json", 'w')
 
+
 def add_credentials():
     gen_password_btn.config(state=ACTIVE)
 
@@ -88,7 +89,8 @@ def search():
             messagebox.showerror("Error", "No credentials found, Please add it or check your website name")
 
         else:
-            messagebox.showinfo("Credentials", f"Username/Email: {info['username/email']}\nPassword: {info['password']}")
+            messagebox.showinfo("Credentials",
+                                f"Username/Email: {info['username/email']}\nPassword: {info['password']}")
 
 
 resized_img = Image.open(LOCK_IMG_FILE_PATH).resize((270, 270))
