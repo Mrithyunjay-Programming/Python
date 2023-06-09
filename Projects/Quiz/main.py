@@ -34,13 +34,10 @@ def completed():
     screen.destroy()
 
 
-def check_right():
+def check_answer(what):
     global question_index
 
-    if question_index == 9:
-        completed()
-
-    elif my_data.get_answer()[question_index] == "True":
+    if my_data.get_answer()[question_index] == what:
         # correct()
         print("Correct")
         my_score.update_score()
@@ -50,28 +47,19 @@ def check_right():
     else:
         change_bg_color("red")
 
+    if question_index == 9:
+        completed()
+
     question_index += 1
     next_question()
+
+
+def check_right():
+    check_answer("True")
 
 
 def check_wrong():
-    global question_index
-
-    if my_data.get_answer()[question_index] == "False":
-        # correct()
-        print("Correct")
-        my_score.update_score()
-
-        change_bg_color("green")
-
-    else:
-        change_bg_color("red")
-
-    if question_index == 9:
-        completed()
-
-    question_index += 1
-    next_question()
+    check_answer("False")
 
 
 right_img_loc = "images/right.png"
