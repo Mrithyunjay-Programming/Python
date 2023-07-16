@@ -1,12 +1,15 @@
 from selenium import webdriver
-from selenium.webdriver.edge.service import Service
+from selenium.webdriver.common.by import By
 import time
 
-driver_loc = "/msedgedriver.exe"
+driver = webdriver.Chrome()
 
-options = webdriver.EdgeOptions()
-options.add_experimental_option("detach", True)
+driver.get("https://www.wikipedia.org")
 
-driver = webdriver.Edge(options=options)
+search_box = driver.find_element(by=By.NAME, value="search")
+submit_btn = driver.find_element(by=by)
 
-driver.get("https://www.google.com")
+search_box.send_keys("Selenium")
+
+
+# driver.quit()
