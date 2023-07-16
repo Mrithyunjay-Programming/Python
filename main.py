@@ -1,8 +1,12 @@
-from tkinter import *
+from selenium import webdriver
+from selenium.webdriver.edge.service import Service
+import time
 
-window = Tk()
+driver_loc = "/msedgedriver.exe"
 
-btn = Button(window, text="Hellow")
-btn.pack()
+options = webdriver.EdgeOptions()
+options.add_experimental_option("detach", True)
 
-window.mainloop()
+driver = webdriver.Edge(options=options)
+
+driver.get("https://www.google.com")

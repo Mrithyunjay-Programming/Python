@@ -1,0 +1,10 @@
+div {
+    background-color: red;
+    height: 100px;
+    width: 100px;
+    border: 10px solid black;
+}
+
+#div2 {
+    margin-left: 118px;
+}
