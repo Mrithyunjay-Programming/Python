@@ -6,3 +6,6 @@ Learn't some basics and need to improve more
 
 08/05/2023 - Python is fun !
 Started to make intermediate python projects and will make many advanced projects in future
+
+16/07/2023 - Web Development using Python !!!!!!
+My favourite topic web development has started, learning about web scraping and lots more.
