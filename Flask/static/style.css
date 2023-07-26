@@ -1,3 +1,25 @@
-body{
-    background-image: url("background.jpg");
+.header-title{
+    /* background-image: url("background.jpg"); */
+    /* background-color: ; */
+}
+
+.blog-name-title{
+    font-family: 'Inter', sans-serif;
+    font-size: 95px;
+    color: white;
+}
+
+.blog-subtext-title{
+    font-family: 'Inter', sans-serif;
+    font-size: 35px;
+    color: white;
+}
+
+.title-div{
+    display: flex;
+    flex-direction: column;
+    /* background-color: black; */
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
 }
