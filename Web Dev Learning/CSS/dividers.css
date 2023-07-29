@@ -5,8 +5,8 @@
     display: inline-block;
 }
 
-div {
-    /* border: 2px red solid   ; */
+.main1 {
+    display: block;
 }
 
 .catimage-div, 
@@ -19,14 +19,20 @@ div {
 p {
     margin-top: 0;
     margin-bottom: 0;
+    color: rgb(166, 160, 160);
 }
 
 .author-div {
-    width: 50%
+    margin-left: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    width: 50%;
 }
 
 .main-div {
     width: 300px;
+    margin-top: 10px;
+    margin-bottom: 20px;
 }
 
 .follow-btn-div {
@@ -37,7 +43,66 @@ p {
     width: 60px;
     height: 30px;
     color: white;
-    background-color: rgb(41, 155, 193);
+    font-weight: bold;
+    background-color: rgb(66, 164, 255);
     border: none;
     border-radius: 4px;
+    cursor: pointer;
+}
+
+
+.main2 {
+    display: inline-block;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.user-image {
+    width: 100%;
+    height: 180px;
+}
+
+.friend-image {
+    width: 30px;
+    height: 30px;
+    border-radius: 25px;
+}
+
+.friends-no {
+    display: inline-block;
+    font-family: Arial;
+    vertical-align: top;
+    padding-top: 5px;
+    padding-left: 2px;
+}
+
+.main-friend-page {
+    box-shadow: 2px 2px 5px grey;
+    width: 170px;
+    height: 290px;
+    border-radius: 5px;
+}
+
+.user-name {
+    font-family: Arial;
+    font-weight: bold;
+    color: black;
+    padding-top: 5px;
+}
+
+.user-name-div,
+.friends,
+.add-button-div {
+    padding-left: 10px;
+    margin-bottom: 5px;
+}
+
+.add-button {
+    width: 90px;
+    height: 30px;
+    color: white;
+    background-color: rgb(66, 123, 255);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
 }
