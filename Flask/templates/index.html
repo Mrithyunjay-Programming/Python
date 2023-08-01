@@ -3,20 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="static/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+
     <title>My Blog</title>
 </head>
 <body>
-    <header class="header-title">
-        <div class="title-div">
-            <h1 class="blog-name-title">Mrithyunjay's Blog</h1>
-            <h2 class="blog-subtext-title">A collection of Mrithyunjay's music hobby</h2>
+    <div class="main-div">
+        <img src="/static/background.jpg" class="bg-img">
+        <div class="top-header">
+            <a class="about-me-link" href="{{ url_for('about_me_page') }}">About me</a>
+            <a class="contact-link" href="{{ url_for('contact_page') }}">Contact</a>
         </div>
-    </header>
-    
-    
+        <h1 class="blog-name">Mrithyunjay's Blog</h1>
+    </div>
+
+    <div>Blog</div>
+
 </body>
 </html>
