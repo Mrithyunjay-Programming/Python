@@ -9,3 +9,6 @@ Started to make intermediate python projects and will make many advanced project
 
 16/07/2023 - Web Development using Python !!!!!!
 My favourite topic web development has started, learning about web scraping and lots more.
+
+06/08/2023 - Flask !!
+Learning about Flask framework and doing web development and websites. Enjoying this very much
